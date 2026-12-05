@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Пока смерть не разлучит нас — Психологический фолк-хоррор</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-wrapper">
+  <div id="cover-screen">
+    <div class="menu-header">
+      <div class="menu-latin-sub">«Улыбка, которая ждёт у изголовья»</div>
+      <div id="cover-title">ПОКА СМЕРТЬ<br>НЕ РАЗЛУЧИТ НАС</div>
+      <div class="menu-tagline">Йоркшир • Фолк-хоррор и психологическая драма</div>
+    </div>
+    <div class="menu-box">
+      <button type="button" class="menu-item primary" id="btn-new-game"><span class="menu-diamond">◆</span><span>Новая игра</span></button>
+      <button type="button" class="menu-item" id="btn-continue" style="display:none;"><span class="menu-diamond">◆</span><span>Продолжить</span></button>
+      <button type="button" class="menu-item" id="btn-controls-info"><span class="menu-diamond">◆</span><span>Управление</span></button>
+      <button type="button" class="menu-item" id="btn-endings-guide"><span class="menu-diamond">◆</span><span>5 Концовок</span></button>
+    </div>
+  </div>
+
+  <div id="hud">
+    <div class="hud-group">
+      <span id="chapter-label">ГЛАВА I. ДАЛСТОН</span>
+      <span class="stat-tag">ЯСНОСТЬ: <span id="hud-clarity" class="stat-val">50%</span></span>
+      <span class="stat-tag">КУТИКУЛА: <span id="hud-stress" class="stat-val">ЦЕЛА</span></span>
+    </div>
+    <div class="hud-group">
+      <button type="button" class="btn-hud" id="hud-menu-btn">МЕНЮ</button>
+      <button type="button" class="btn-hud" id="hud-cuticle-btn">[F] МАНЖЕТА</button>
+      <button type="button" class="btn-hud" id="hud-manuscript-btn">[R] РУКОПИСЬ</button>
+    </div>
+  </div>
+
+  <div id="viewport-container">
+    <canvas id="pixel-canvas" width="480" height="240"></canvas>
+    <div id="film-overlay"></div>
+    <div id="touch-controls">
+      <div class="touch-pad">
+        <button type="button" class="touch-btn" id="btn-left">◀</button>
+        <button type="button" class="touch-btn" id="btn-right">▶</button>
+      </div>
+      <div class="touch-pad">
+        <button type="button" class="touch-btn touch-btn-action" id="btn-interact">ОСМОТРЕТЬ [E]</button>
+      </div>
+    </div>
+    <div id="cg-portrait-box"></div>
+  </div>
+
+  <div id="dialogue-panel">
+    <div id="thomas-thought-box">
+      <img src="assets/thomas.jpg" alt="Томас">
+      <div class="thought-badge">ТОМАС</div>
+    </div>
+    <div id="dialogue-content-col">
+      <div>
+        <div id="speaker-row">
+          <div id="speaker-name">ТОМАС</div>
+          <div id="subtext-hint">Подойди к предмету или нажми на него на экране</div>
+        </div>
+        <div id="dialogue-text">Загрузка истории...</div>
+      </div>
+      <div id="choices-box"></div>
+    </div>
+  </div>
+
+  <div id="modal">
+    <div id="modal-header">
+      <div id="modal-title">РУКОПИСЬ ЭЛИС</div>
+      <button type="button" class="btn-hud" id="modal-close-btn">ЗАКРЫТЬ [ESC]</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<script src="engine.js"></script>
+</body>
+</html>

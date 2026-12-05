@@ -1,0 +1,37 @@
+name: Autonomous Game Dev 24/7
+
+on:
+  schedule:
+    # Запуск каждые 3 часа автоматически без участия человека
+    - cron: '0 */3 * * *'
+  workflow_dispatch: # Также можно запускать вручную кнопкой в GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  evolve-game:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Autonomous AI Developer
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_URL: ${{ secrets.LLM_API_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: python scripts/auto_evolve.py
+
+      - name: Validate JSON and Commit Changes
+        run: |
+          python -c "import json; json.load(open('story.json', encoding='utf-8'))"
+          git config --local user.email "bot@unipilot-game.local"
+          git config --local user.name "Autonomous Dev Bot"
+          git add story.json TASKS.md
+          git diff --quiet && git diff --staged --quiet || (git commit -m "auto: expand story and game content" && git push)
